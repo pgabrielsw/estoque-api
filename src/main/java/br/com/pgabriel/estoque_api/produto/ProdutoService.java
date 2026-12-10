@@ -32,4 +32,24 @@ public class ProdutoService {
                 .map(ProdutoResponse::from)
                 .toList();
     }
+
+
+    public ProdutoResponse atualizarProduto(Long id,ProdutoRequest request) {
+        var produto = produtoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Produto não encontrado"));
+
+        produto.setNome(request.nome());
+        produto.setDescricao(request.descricao());
+        produto.setPreco(request.preco());
+        produto.setQuantidade(request.quantidade());
+
+        ProdutoModel produtoAtualizado = produtoRepository.save(produto);
+        return ProdutoResponse.from(produtoAtualizado);
+    }
+
+    public void deletarProduto(Long id) {
+        ProdutoModel produto = produtoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Produto não encontrado"));
+        produtoRepository.delete(produto);
+    }
 }

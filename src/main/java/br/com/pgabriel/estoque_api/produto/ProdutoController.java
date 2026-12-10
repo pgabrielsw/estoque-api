@@ -37,4 +37,16 @@ public class ProdutoController {
         var produtos = produtoService.obterProdutos();
         return ResponseEntity.ok(produtos);
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ProdutoResponse> atualizarProduto(@PathVariable Long id, @Valid @RequestBody ProdutoRequest produtoRequest) {
+        var produtoAtualizado = produtoService.atualizarProduto(id, produtoRequest);
+        return ResponseEntity.ok(produtoAtualizado);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletarProduto(@PathVariable Long id) {
+        produtoService.deletarProduto(id);
+        return ResponseEntity.noContent().build();
+    }
 }
