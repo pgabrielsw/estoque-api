@@ -4,6 +4,7 @@ import br.com.pgabriel.estoque_api.movimentacaoEstoque.MovimentacaoEstoqueModel;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,13 +24,14 @@ public class ProdutoModel {
     private String descricao;
 
     @Column(nullable = false)
-    private double preco;
+    private BigDecimal preco;
 
     @Column(nullable = false)
     private int quantidade;
 
     @Column(nullable = false)
-    private CategoriaDoProduto categoriaDoProduto;
+    @Enumerated(EnumType.STRING)
+    private CategoriaDoProduto categoria;
 
     @OneToMany(mappedBy = "produto")
     private List<MovimentacaoEstoqueModel> movimentacoes = new ArrayList<>(); // Inicia a lista vazia
