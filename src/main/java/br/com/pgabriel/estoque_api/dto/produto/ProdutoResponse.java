@@ -5,6 +5,7 @@ import br.com.pgabriel.estoque_api.produto.ProdutoModel;
 import java.math.BigDecimal;
 
 public record ProdutoResponse(
+        Long id,
         String nome,
         String descricao,
         BigDecimal preco,
@@ -12,11 +13,12 @@ public record ProdutoResponse(
 ) {
     public static ProdutoResponse from(ProdutoModel produto) {
         return new ProdutoResponse(
+                produto.getId(),
                 produto.getNome(),
                 produto.getDescricao(),
                 produto.getPreco(),
                 produto.getQuantidade()
-        );
+                );
     }
 
 }

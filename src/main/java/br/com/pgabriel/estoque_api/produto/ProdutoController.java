@@ -7,6 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/produtos")
 public class ProdutoController {
@@ -28,5 +30,11 @@ public class ProdutoController {
     public ResponseEntity<ProdutoResponse> obterProdutoPorId(@PathVariable Long id) {
         var produto = produtoService.obterProdutoPorId(id);
         return ResponseEntity.ok(produto);
+    }
+
+    @GetMapping()
+    public ResponseEntity<List<ProdutoResponse>> obterProdutos() {
+        var produtos = produtoService.obterProdutos();
+        return ResponseEntity.ok(produtos);
     }
 }

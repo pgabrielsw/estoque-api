@@ -5,6 +5,8 @@ import br.com.pgabriel.estoque_api.dto.produto.ProdutoResponse;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import java.util.List;
+
 @Service
 public class ProdutoService {
 
@@ -23,5 +25,11 @@ public class ProdutoService {
     public ProdutoResponse obterProdutoPorId(Long id){
         ProdutoModel produto = produtoRepository.findById(id).orElseThrow(() -> new RuntimeException("Produto não encontrado"));
         return ProdutoResponse.from(produto);
+    }
+
+    public List<ProdutoResponse> obterProdutos(){
+        return produtoRepository.findAll().stream()
+                .map(ProdutoResponse::from)
+                .toList();
     }
 }
