@@ -3,6 +3,7 @@ package br.com.pgabriel.estoque_api.movimentacaoEstoque;
 import br.com.pgabriel.estoque_api.produto.ProdutoModel;
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -22,7 +23,9 @@ public class MovimentacaoEstoqueModel {
     private Long quantidade;
 
     @Column(nullable = false)
+    @CreationTimestamp
     private LocalDateTime entradaDoProduto;
+
     @Column(nullable = true)
     private LocalDateTime dataDeVencimentoDoProduto;
 

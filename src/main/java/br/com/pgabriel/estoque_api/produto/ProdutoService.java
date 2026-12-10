@@ -3,6 +3,7 @@ package br.com.pgabriel.estoque_api.produto;
 import br.com.pgabriel.estoque_api.dto.produto.ProdutoRequest;
 import br.com.pgabriel.estoque_api.dto.produto.ProdutoResponse;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestBody;
 
 @Service
 public class ProdutoService {
@@ -17,5 +18,10 @@ public class ProdutoService {
         var produto = request.toProdutoModel();
         var produtoSalvo = produtoRepository.save(produto);
         return ProdutoResponse.from(produtoSalvo);
+    }
+
+    public ProdutoResponse obterProdutoPorId(Long id){
+        ProdutoModel produto = produtoRepository.findById(id).orElseThrow(() -> new RuntimeException("Produto não encontrado"));
+        return ProdutoResponse.from(produto);
     }
 }
