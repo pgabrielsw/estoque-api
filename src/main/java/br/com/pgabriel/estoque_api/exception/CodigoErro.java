@@ -1,20 +1,22 @@
 package br.com.pgabriel.estoque_api.exception;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 
 public enum CodigoErro {
 
-    MOV01("Tipo de movimentação inválido", HttpStatus.valueOf(422)),
-    MOV02("Movimentação não encontrada", HttpStatus.valueOf(404)),
+    MOV01("Tipo de movimentação inválido", HttpStatusCode.valueOf(422)),
+    MOV02("Movimentação não encontrada", HttpStatusCode.valueOf(404)),
 
-    SYS01("Erro interno do sistema", HttpStatus.valueOf(500)),
-    SYS02("Operação não permitida", HttpStatus.valueOf(403));
+    SYS01("Erro interno do sistema", HttpStatusCode.valueOf(500)),
+    SYS02("Operação não permitida", HttpStatusCode.valueOf(403)),
+
+    USR01("Nome de usuário já cadastrado", HttpStatusCode.valueOf(409)),
+    USR02("E-mail já cadastrado", HttpStatusCode.valueOf(409));
 
     private final String mensagem;
     private final HttpStatusCode statusCode;
 
-    CodigoErro(String mensagem, HttpStatus statusCode) {
+    CodigoErro(String mensagem, HttpStatusCode statusCode) {
         this.statusCode = statusCode;
         this.mensagem = mensagem;
     }
