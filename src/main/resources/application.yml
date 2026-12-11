@@ -20,3 +20,7 @@ spring:
     password: admin
   jpa:
     database-platform: org.hibernate.dialect.H2Dialect
+api:
+  security:
+    token:
+      secret: ${JWT_SECRET:estoque-api-chave-local-desenvolvimento}
