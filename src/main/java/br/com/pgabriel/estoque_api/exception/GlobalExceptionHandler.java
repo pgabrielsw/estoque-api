@@ -21,7 +21,7 @@ public class GlobalExceptionHandler {
         );
 
         return ResponseEntity
-                .status(HttpStatus.CONFLICT)
+                .status(exception.getCodigoErro().getStatusCode())
                 .body(response);
     }
 }
