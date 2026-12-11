@@ -1,7 +1,7 @@
 package br.com.pgabriel.estoque_api.produto;
 
-import br.com.pgabriel.estoque_api.dto.produto.ProdutoRequest;
-import br.com.pgabriel.estoque_api.dto.produto.ProdutoResponse;
+import br.com.pgabriel.estoque_api.dto.produto.ProdutoRequestDTO;
+import br.com.pgabriel.estoque_api.dto.produto.ProdutoResponseDTO;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,34 +13,34 @@ import java.util.List;
 @RequestMapping("/produtos")
 public class ProdutoController {
 
-    public ProdutoService produtoService;
+    public final ProdutoService produtoService;
 
     public ProdutoController(ProdutoService produtoService) {
         this.produtoService = produtoService;
     }
 
     @PostMapping
-    public ResponseEntity<ProdutoResponse> cadastrarProduto(
-            @Valid @RequestBody ProdutoRequest produtoRequest) {
-        var produtoNovo = produtoService.cadastrarProduto(produtoRequest);
+    public ResponseEntity<ProdutoResponseDTO> cadastrarProduto(
+            @Valid @RequestBody ProdutoRequestDTO produtoRequestDTO) {
+        var produtoNovo = produtoService.cadastrarProduto(produtoRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(produtoNovo);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProdutoResponse> obterProdutoPorId(@PathVariable Long id) {
+    public ResponseEntity<ProdutoResponseDTO> obterProdutoPorId(@PathVariable Long id) {
         var produto = produtoService.obterProdutoPorId(id);
         return ResponseEntity.ok(produto);
     }
 
     @GetMapping()
-    public ResponseEntity<List<ProdutoResponse>> obterProdutos() {
+    public ResponseEntity<List<ProdutoResponseDTO>> obterProdutos() {
         var produtos = produtoService.obterProdutos();
         return ResponseEntity.ok(produtos);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ProdutoResponse> atualizarProduto(@PathVariable Long id, @Valid @RequestBody ProdutoRequest produtoRequest) {
-        var produtoAtualizado = produtoService.atualizarProduto(id, produtoRequest);
+    public ResponseEntity<ProdutoResponseDTO> atualizarProduto(@PathVariable Long id, @Valid @RequestBody ProdutoRequestDTO produtoRequestDTO) {
+        var produtoAtualizado = produtoService.atualizarProduto(id, produtoRequestDTO);
         return ResponseEntity.ok(produtoAtualizado);
     }
 

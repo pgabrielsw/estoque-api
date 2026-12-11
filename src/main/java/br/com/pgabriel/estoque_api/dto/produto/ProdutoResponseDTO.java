@@ -4,15 +4,15 @@ import br.com.pgabriel.estoque_api.produto.ProdutoModel;
 
 import java.math.BigDecimal;
 
-public record ProdutoResponse(
+public record ProdutoResponseDTO(
         Long id,
         String nome,
         String descricao,
         BigDecimal preco,
         Integer quantidade
 ) {
-    public static ProdutoResponse from(ProdutoModel produto) {
-        return new ProdutoResponse(
+    public static ProdutoResponseDTO from(ProdutoModel produto) {
+        return new ProdutoResponseDTO(
                 produto.getId(),
                 produto.getNome(),
                 produto.getDescricao(),

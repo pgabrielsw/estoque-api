@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 
-public record ProdutoRequest(
+public record ProdutoRequestDTO(
 
         // quantidade, preco, descricao, nome
         @NotBlank(message = "O nome do produto não pode ser nulo ou vazio")

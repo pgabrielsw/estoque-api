@@ -1,9 +1,8 @@
 package br.com.pgabriel.estoque_api.produto;
 
-import br.com.pgabriel.estoque_api.dto.produto.ProdutoRequest;
-import br.com.pgabriel.estoque_api.dto.produto.ProdutoResponse;
+import br.com.pgabriel.estoque_api.dto.produto.ProdutoRequestDTO;
+import br.com.pgabriel.estoque_api.dto.produto.ProdutoResponseDTO;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 
@@ -16,28 +15,28 @@ public class ProdutoService {
         this.produtoRepository = produtoRepository;
     }
 
-    public ProdutoResponse cadastrarProduto(ProdutoRequest request) {
+    public ProdutoResponseDTO cadastrarProduto(ProdutoRequestDTO request) {
         if(produtoRepository.existsByNomeAndDescricao(request.nome(), request.descricao())){
             throw new RuntimeException("Produto já existe");
         }
         var produto = request.toProdutoModel();
         var produtoSalvo = produtoRepository.save(produto);
-        return ProdutoResponse.from(produtoSalvo);
+        return ProdutoResponseDTO.from(produtoSalvo);
     }
 
-    public ProdutoResponse obterProdutoPorId(Long id){
+    public ProdutoResponseDTO obterProdutoPorId(Long id){
         ProdutoModel produto = produtoRepository.findById(id).orElseThrow(() -> new RuntimeException("Produto não encontrado"));
-        return ProdutoResponse.from(produto);
+        return ProdutoResponseDTO.from(produto);
     }
 
-    public List<ProdutoResponse> obterProdutos(){
+    public List<ProdutoResponseDTO> obterProdutos(){
         return produtoRepository.findAll().stream()
-                .map(ProdutoResponse::from)
+                .map(ProdutoResponseDTO::from)
                 .toList();
     }
 
 
-    public ProdutoResponse atualizarProduto(Long id,ProdutoRequest request) {
+    public ProdutoResponseDTO atualizarProduto(Long id, ProdutoRequestDTO request) {
         var produto = produtoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Produto não encontrado"));
 
@@ -47,7 +46,7 @@ public class ProdutoService {
         produto.setQuantidade(request.quantidade());
 
         ProdutoModel produtoAtualizado = produtoRepository.save(produto);
-        return ProdutoResponse.from(produtoAtualizado);
+        return ProdutoResponseDTO.from(produtoAtualizado);
     }
 
     public void deletarProduto(Long id) {

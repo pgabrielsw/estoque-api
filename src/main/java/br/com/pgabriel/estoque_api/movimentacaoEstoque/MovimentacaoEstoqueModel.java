@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Data
-@Table(name = "tb_estoque")
+@Table(name = "tb_movimentacao_estoque")
 public class MovimentacaoEstoqueModel {
 
     @Id
@@ -17,19 +17,20 @@ public class MovimentacaoEstoqueModel {
     private Long id;
 
     @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
     private TipoDeMovimentacao tipoDeMovimentacao;
 
     @Column(nullable = false)
-    private Long quantidade;
+    private Integer quantidade;
 
-    @Column(nullable = false)
     @CreationTimestamp
+    @Column(nullable = false, updatable = false)
     private LocalDateTime entradaDoProduto;
 
     @Column(nullable = true)
     private LocalDateTime dataDeVencimentoDoProduto;
 
     @ManyToOne
-    @JoinColumn(name = "produto_id")
+    @JoinColumn(name = "produto_id", nullable = false)
     private ProdutoModel produto;
 }
