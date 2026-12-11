@@ -2,6 +2,10 @@ package br.com.pgabriel.estoque_api.produto;
 
 import br.com.pgabriel.estoque_api.dto.produto.ProdutoRequestDTO;
 import br.com.pgabriel.estoque_api.dto.produto.ProdutoResponseDTO;
+import br.com.pgabriel.estoque_api.dto.response.ApiResponse;
+import br.com.pgabriel.estoque_api.exception.CodigoErro;
+import br.com.pgabriel.estoque_api.exception.CodigoSucesso;
+import br.com.pgabriel.estoque_api.exception.RegraNegocioException;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,10 +24,18 @@ public class ProdutoController {
     }
 
     @PostMapping
-    public ResponseEntity<ProdutoResponseDTO> cadastrarProduto(
-            @Valid @RequestBody ProdutoRequestDTO produtoRequestDTO) {
-        var produtoNovo = produtoService.cadastrarProduto(produtoRequestDTO);
-        return ResponseEntity.status(HttpStatus.CREATED).body(produtoNovo);
+    public ResponseEntity<ApiResponse<ProdutoResponseDTO>> cadastrarProduto(
+            @RequestBody @Valid ProdutoRequestDTO dadosDoProduto) {
+
+        var produto = produtoService.cadastrarProduto(dadosDoProduto);
+
+        var response = new ApiResponse<>(
+                true,
+                CodigoSucesso.EST001.getCodigo(),
+                CodigoSucesso.MOV001.getMensagem(),
+                produto
+        );
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping("/{id}")

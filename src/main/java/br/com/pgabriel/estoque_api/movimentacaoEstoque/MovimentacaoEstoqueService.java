@@ -4,6 +4,8 @@ import br.com.pgabriel.estoque_api.dto.movimentacao_estoque.MovimentacaoEstoqueR
 import br.com.pgabriel.estoque_api.dto.movimentacao_estoque.MovimentacaoEstoqueResponseDTO;
 import br.com.pgabriel.estoque_api.estoque.EstoqueModel;
 import br.com.pgabriel.estoque_api.estoque.EstoqueRepository;
+import br.com.pgabriel.estoque_api.exception.CodigoErro;
+import br.com.pgabriel.estoque_api.exception.RegraNegocioException;
 import br.com.pgabriel.estoque_api.produto.ProdutoModel;
 import br.com.pgabriel.estoque_api.produto.ProdutoRepository;
 import jakarta.transaction.Transactional;
@@ -30,20 +32,21 @@ public class MovimentacaoEstoqueService {
     public MovimentacaoEstoqueResponseDTO movimentarProdutoNoEstoque(
             MovimentacaoEstoqueRequestDTO dadosDoProduto) {
 
-        // 1. Busca o produto
+        if (dadosDoProduto.tipoDeMovimentacao() == null) {
+
+            throw new RegraNegocioException(CodigoErro.MOV01);
+
+        }
+
         var produto = produtoRepository.findById(dadosDoProduto.produtoId())
                 .orElseThrow(() -> new RuntimeException("Produto não encontrado"));
 
-        // 2. Valida a quantidade informada
         if (dadosDoProduto.quantidade() == null || dadosDoProduto.quantidade() <= 0) {
             throw new IllegalArgumentException("A quantidade deve ser maior que zero.");
         }
-
-        // 3. Busca o estoque ou cria um automaticamente
         var estoque = estoqueRepository.findByProdutoId(produto.getId())
                 .orElseGet(() -> criarEstoqueInicial(produto));
 
-        // 4. Atualiza o saldo conforme o tipo de movimentação
         if (dadosDoProduto.tipoDeMovimentacao() == TipoDeMovimentacao.ENTRADA) {
 
             estoque.setQuantidadeAtual(

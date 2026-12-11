@@ -2,6 +2,8 @@ package br.com.pgabriel.estoque_api.produto;
 
 import br.com.pgabriel.estoque_api.dto.produto.ProdutoRequestDTO;
 import br.com.pgabriel.estoque_api.dto.produto.ProdutoResponseDTO;
+import br.com.pgabriel.estoque_api.exception.CodigoErro;
+import br.com.pgabriel.estoque_api.exception.RegraNegocioException;
 import br.com.pgabriel.estoque_api.movimentacaoEstoque.MovimentacaoEstoqueModel;
 import org.springframework.stereotype.Service;
 
@@ -17,8 +19,8 @@ public class ProdutoService {
     }
 
     public ProdutoResponseDTO cadastrarProduto(ProdutoRequestDTO request) {
-        if(produtoRepository.existsByNomeAndDescricao(request.nome(), request.descricao())){
-            throw new RuntimeException("Produto já existe");
+        if (produtoRepository.existsByNomeIgnoreCase(request.nome())) {
+            throw new RegraNegocioException(CodigoErro.MOV02);
         }
 
         MovimentacaoEstoqueModel movimentacao = new MovimentacaoEstoqueModel();
