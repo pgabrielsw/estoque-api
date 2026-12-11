@@ -17,6 +17,9 @@ public class ProdutoService {
     }
 
     public ProdutoResponse cadastrarProduto(ProdutoRequest request) {
+        if(produtoRepository.existsByNomeAndDescricao(request.nome(), request.descricao())){
+            throw new RuntimeException("Produto já existe");
+        }
         var produto = request.toProdutoModel();
         var produtoSalvo = produtoRepository.save(produto);
         return ProdutoResponse.from(produtoSalvo);
