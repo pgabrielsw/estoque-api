@@ -13,11 +13,11 @@ import java.time.LocalDateTime;
 public class MovimentacaoEstoqueModel {
 
     @Id
-    @GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private TipoDeMovimentacao tipoDeMovimentacao;
 
     @Column(nullable = false)
@@ -25,7 +25,7 @@ public class MovimentacaoEstoqueModel {
 
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
-    private LocalDateTime entradaDoProduto;
+    private LocalDateTime dataMovimentacao;
 
     @Column(nullable = true)
     private LocalDateTime dataDeVencimentoDoProduto;

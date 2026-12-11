@@ -21,9 +21,6 @@ public record ProdutoRequestDTO(
         @NotNull(message = "O preço do produto não pode ser nulo ou vazio")
         BigDecimal preco,
 
-        @NotNull(message = "A quantidade do produto não pode ser nula ou vazia")
-        Integer quantidade,
-
         @NotNull
         CategoriaDoProduto categoria
 
@@ -34,7 +31,6 @@ public record ProdutoRequestDTO(
         produto.setNome(this.nome);
         produto.setDescricao(this.descricao);
         produto.setPreco(this.preco);
-        produto.setQuantidade(this.quantidade);
         produto.setCategoria(this.categoria);
         return produto;
     }

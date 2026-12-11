@@ -9,7 +9,7 @@ public record ProdutoResponseDTO(
         String nome,
         String descricao,
         BigDecimal preco,
-        Integer quantidade
+        String categoria
 ) {
     public static ProdutoResponseDTO from(ProdutoModel produto) {
         return new ProdutoResponseDTO(
@@ -17,7 +17,7 @@ public record ProdutoResponseDTO(
                 produto.getNome(),
                 produto.getDescricao(),
                 produto.getPreco(),
-                produto.getQuantidade()
+                produto.getCategoria().name()
                 );
     }
 

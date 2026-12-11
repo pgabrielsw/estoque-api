@@ -9,7 +9,6 @@ public record MovimentacaoEstoqueResponseDTO(
         Long id,
         TipoDeMovimentacao tipoDeMovimentacao,
         Integer quantidade,
-        LocalDateTime entradaDoProduto,
         LocalDateTime dataDeVencimentoDoProduto,
         Long produtoId,
         String nomeProduto
@@ -22,7 +21,6 @@ public record MovimentacaoEstoqueResponseDTO(
                 movimentacaoEstoque.getId(),
                 movimentacaoEstoque.getTipoDeMovimentacao(),
                 movimentacaoEstoque.getQuantidade(),
-                movimentacaoEstoque.getEntradaDoProduto(),
                 movimentacaoEstoque.getDataDeVencimentoDoProduto(),
                 movimentacaoEstoque.getProduto().getId(),
                 movimentacaoEstoque.getProduto().getNome()

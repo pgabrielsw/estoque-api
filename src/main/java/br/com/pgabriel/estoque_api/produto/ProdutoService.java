@@ -2,6 +2,7 @@ package br.com.pgabriel.estoque_api.produto;
 
 import br.com.pgabriel.estoque_api.dto.produto.ProdutoRequestDTO;
 import br.com.pgabriel.estoque_api.dto.produto.ProdutoResponseDTO;
+import br.com.pgabriel.estoque_api.movimentacaoEstoque.MovimentacaoEstoqueModel;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,6 +20,12 @@ public class ProdutoService {
         if(produtoRepository.existsByNomeAndDescricao(request.nome(), request.descricao())){
             throw new RuntimeException("Produto já existe");
         }
+
+        MovimentacaoEstoqueModel movimentacao = new MovimentacaoEstoqueModel();
+        movimentacao.setProduto(request.toProdutoModel());
+        movimentacao.setQuantidade(0);
+        movimentacao.setDataDeVencimentoDoProduto(null);
+        movimentacao.setProduto(request.toProdutoModel());
         var produto = request.toProdutoModel();
         var produtoSalvo = produtoRepository.save(produto);
         return ProdutoResponseDTO.from(produtoSalvo);
@@ -43,8 +50,6 @@ public class ProdutoService {
         produto.setNome(request.nome());
         produto.setDescricao(request.descricao());
         produto.setPreco(request.preco());
-        produto.setQuantidade(request.quantidade());
-
         ProdutoModel produtoAtualizado = produtoRepository.save(produto);
         return ProdutoResponseDTO.from(produtoAtualizado);
     }

@@ -27,9 +27,6 @@ public class ProdutoModel {
     private BigDecimal preco;
 
     @Column(nullable = false)
-    private int quantidade;
-
-    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private CategoriaDoProduto categoria;
 
