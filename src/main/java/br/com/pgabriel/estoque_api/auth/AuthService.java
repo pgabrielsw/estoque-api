@@ -3,6 +3,7 @@ package br.com.pgabriel.estoque_api.auth;
 import br.com.pgabriel.estoque_api.dto.usuario.AutenticacaoRequestDTO;
 import br.com.pgabriel.estoque_api.dto.usuario.AutenticacaoResponseDTO;
 import br.com.pgabriel.estoque_api.security.TokenService;
+
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Service;
@@ -30,14 +31,14 @@ public class AuthService {
 
         var authentication = authenticationManager.authenticate(authenticationToken);
 
-        var usuario = (org.springframework.security.core.userdetails.UserDetails)
-                authentication.getPrincipal();
+        String username = authentication.getName();
 
-        String token = tokenService.gerarToken(
-                // Vamos recuperar a entidade no próximo ajuste.
-                null
+        String token = tokenService.gerarToken(username);
+
+        return new AutenticacaoResponseDTO(
+                token,
+                "Bearer",
+                7200L
         );
-
-        return new AutenticacaoResponseDTO(token, "Bearer", 7200L);
     }
 }

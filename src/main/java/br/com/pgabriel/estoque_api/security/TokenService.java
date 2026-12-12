@@ -18,15 +18,14 @@ public class TokenService {
     @Value("${api.security.token.secret}")
     private String secret;
 
-    public String gerarToken(UsuarioModel usuario) {
+    public String gerarToken(String username) {
 
         try {
-
             Algorithm algorithm = Algorithm.HMAC256(secret);
 
             return JWT.create()
                     .withIssuer("estoque-api")
-                    .withSubject(usuario.getUsername())
+                    .withSubject(username)
                     .withExpiresAt(dataExpiracao())
                     .sign(algorithm);
 

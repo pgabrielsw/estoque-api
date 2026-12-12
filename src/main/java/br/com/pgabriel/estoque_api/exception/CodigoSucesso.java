@@ -16,7 +16,9 @@ public enum CodigoSucesso {
     MOV001("Movimentação registrada com sucesso"),
 
     // Usuários
-    USR001("Usuário cadastrado com sucesso");
+    USR001("Usuário cadastrado com sucesso"),
+
+    AUTH001("Autenticação realizada com sucesso");
 
     private final String mensagem;
 
