@@ -1,29 +1,32 @@
-#spring.application.name=estoque-api
-#spring.h2.console.enabled=true
-#spring.datasource.url=jdbc:h2:mem:todolist;DB_CLOSE_DELAY=-1
-#spring.datasource.driverClassName=org.h2.Driver
-#spring.datasource.username=admin
-#spring.datasource.password=admin
-#spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
 
 spring:
   application:
-  name: estoque-api
-  show-sql: true
-  h2:
-    console:
-      enabled: true
+    name: estoque-api
+
   datasource:
     url: jdbc:h2:mem:estoquedb;DB_CLOSE_DELAY=-1
     driverClassName: org.h2.Driver
     username: admin
     password: admin
+
+  h2:
+    console:
+      enabled: false
+
   jpa:
     database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+
 api:
   security:
     token:
       secret: ${JWT_SECRET:estoque-api-chave-local-desenvolvimento}
+
 logging:
   level:
-    org.springframework.security: TRACE
+    org.springframework.security: INFO
+
+server:
+  port: ${PORT:8080}
