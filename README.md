@@ -228,5 +228,11 @@ Este projeto foi desenvolvido com o propósito de consolidar conhecimentos em de
 - Publicação de aplicações em ambientes cloud.
 
 ---
+## 🌐 API publicada
+
+Acesse a aplicação:
+https://estoque-api-7a85.onrender.com/
+
+[Documentação Swagger](https://estoque-api-7a85.onrender.com/swagger-ui.html)
 
 **Desenvolvido como projeto de estudo e portfólio em Backend Development.**
